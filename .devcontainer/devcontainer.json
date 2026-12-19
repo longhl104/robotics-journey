@@ -1,0 +1,7 @@
+{
+  "name": "ROS 2 Jazzy",
+  "image": "osrf/ros:jazzy-desktop-full",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/robotics-journey,type=bind",
+  "workspaceFolder": "/workspaces/robotics-journey",
+  "postCreateCommand": "bash -c 'source /opt/ros/jazzy/setup.bash && echo ROS_DISTRO=$ROS_DISTRO'"
+}
