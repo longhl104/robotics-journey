@@ -38,3 +38,31 @@ Initial environment: ROS 2 Jazzy in Docker (`osrf/ros:jazzy-desktop-full`), VS C
 | Write the first ROS 2 Python node | [ ] |
 | Write the first ROS 2 C++ node | [ ] |
 | Run turtlesim and control it | [ ] |
+
+## Turtlesim circle with `turtle_controller`
+
+A Python ROS 2 node publishes `geometry_msgs/msg/Twist` on `/turtle1/cmd_vel`. Constant `linear.x` plus constant `angular.z` makes turtle1 drive a circle, then stop.
+
+![TurtleSim circle drawn by turtle_controller](docs/turtlesim-circle.png)
+
+From the workspace root, after sourcing ROS 2:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-select turtle_controller
+source install/setup.bash
+```
+
+Terminal 1:
+
+```bash
+ros2 run turtlesim turtlesim_node
+```
+
+Terminal 2:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 run turtle_controller draw_circle
+```

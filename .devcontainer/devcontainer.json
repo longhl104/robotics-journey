@@ -3,5 +3,16 @@
   "image": "osrf/ros:jazzy-desktop-full",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/robotics-journey,type=bind",
   "workspaceFolder": "/workspaces/robotics-journey",
+  "mounts": [
+    "source=/run/desktop/mnt/host/wslg/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=/run/desktop/mnt/host/wslg,target=/mnt/wslg,type=bind"
+  ],
+  "containerEnv": {
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "XDG_RUNTIME_DIR": "/mnt/wslg/runtime-dir",
+    "PULSE_SERVER": "unix:/mnt/wslg/PulseServer",
+    "QT_X11_NO_MITSHM": "1"
+  },
   "postCreateCommand": "bash -c 'source /opt/ros/jazzy/setup.bash && echo ROS_DISTRO=$ROS_DISTRO'"
 }
