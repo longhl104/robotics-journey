@@ -3,6 +3,9 @@ build/
 install/
 log/
 
+# rosbag recordings (real-robot bags grow into gigabytes)
+bags/
+
 # Python
 __pycache__/
 *.pyc

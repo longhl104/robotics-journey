@@ -16,7 +16,7 @@ class DrawCircle(Node):
         self.timer = self.create_timer(self.timer_period, self.timer_callback)
         # store speeds, duration, elapsed time
         self.linear_speed = 1.0
-        self.angular_speed = 0.25
+        self.angular_speed = 1.0
         self.duration = 2.0 * math.pi / self.angular_speed
         self.elapsed = 0.0
         self.finished = False
