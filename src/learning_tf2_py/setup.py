@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'static_tf2_broadcaster = learning_tf2_py.static_tf2_broadcaster:main',
+            'dynamic_tf2_broadcaster = learning_tf2_py.dynamic_tf2_broadcaster:main',
         ],
     },
 )
