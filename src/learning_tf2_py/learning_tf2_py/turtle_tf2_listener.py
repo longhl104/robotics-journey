@@ -5,6 +5,8 @@ import math
 from geometry_msgs.msg import Twist
 
 import rclpy
+import rclpy.duration
+from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 
 from tf2_ros import TransformException
@@ -41,9 +43,10 @@ class FrameListener(Node):
             if self.turtle_spawned:
                 try:
                     t = self.tf_buffer.lookup_transform(
-                        to_frame_rel,
-                        from_frame_rel,
-                        rclpy.time.Time())
+                        'turtle2',
+                        self.target_frame,
+                        self.get_clock().now(),
+                        rclpy.duration.Duration(seconds=0.05))
                 except TransformException as ex:
                     self.get_logger().info(
                         f'Could not transform {to_frame_rel} to {from_frame_rel}: {ex}')
@@ -84,8 +87,10 @@ class FrameListener(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = FrameListener()
+    executor = MultiThreadedExecutor()
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
+        executor.spin()
     except KeyboardInterrupt:
         pass
 
