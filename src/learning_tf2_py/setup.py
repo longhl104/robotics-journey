@@ -1,3 +1,6 @@
+import os
+from glob import glob
+
 from setuptools import find_packages, setup
 
 package_name = 'learning_tf2_py'
@@ -10,6 +13,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -26,6 +30,7 @@ setup(
         'console_scripts': [
             'static_tf2_broadcaster = learning_tf2_py.static_tf2_broadcaster:main',
             'dynamic_tf2_broadcaster = learning_tf2_py.dynamic_tf2_broadcaster:main',
+            'turtle_tf2_listener = learning_tf2_py.turtle_tf2_listener:main',
         ],
     },
 )

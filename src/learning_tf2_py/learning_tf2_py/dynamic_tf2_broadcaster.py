@@ -1,4 +1,4 @@
-"""Broadcast a moving transform from world to turtle1 from /turtle1/pose."""
+"""Broadcast a moving transform from world to a named turtle."""
 
 import math
 
@@ -13,16 +13,19 @@ from turtlesim.msg import Pose
 
 
 class DynamicFramePublisher(Node):
-    """Publish world -> turtle1 whenever a turtlesim pose arrives."""
+    """Publish world -> turtlename whenever that turtle pose arrives."""
 
     def __init__(self):
         super().__init__('dynamic_tf2_broadcaster')
+
+        self.turtlename = self.declare_parameter(
+            'turtlename', 'turtle1').get_parameter_value().string_value
 
         self.tf_broadcaster = TransformBroadcaster(self)
 
         self.subscription = self.create_subscription(
             Pose,
-            '/turtle1/pose',
+            f'/{self.turtlename}/pose',
             self.handle_turtle_pose,
             1)
 
@@ -31,7 +34,7 @@ class DynamicFramePublisher(Node):
 
         t.header.stamp = self.get_clock().now().to_msg()
         t.header.frame_id = 'world'
-        t.child_frame_id = 'turtle1'
+        t.child_frame_id = self.turtlename
 
         t.transform.translation.x = msg.x
         t.transform.translation.y = msg.y
