@@ -21,6 +21,15 @@ The offset itself never changes, so a static broadcaster would describe the numb
 
 ## 3. What `turtle2` did
 
-On the previous demo, the listener `target_frame` was still `turtle1`. After `carrot1` appeared, `turtle2` stayed on top of `turtle1` at `(5.401, 7.258)`, 2 m from the carrot. Adding the frame did not change the follower.
+With `target_frame` set to `carrot1`, `turtle2` followed the point 2 m to the left of `turtle1` and did not sit on `turtle1`.
 
-`turtle_tf2_fixed_frame_demo.launch.py` sets `target_frame` to `carrot1`, so `turtle2` should chase the point 2 m to the left of `turtle1` instead of `turtle1` itself.
+At spawn, `turtle1` was at `(5.544, 5.544)` with heading `0`, so the carrot was at `(5.544, 7.544)`. `turtle2` drove to that carrot and stopped there: `turtle2` `(5.544, 7.544)`, 2.000 m from `turtle1` and 0.000 m from the carrot.
+
+After `turtle1` was driven to `(7.810, 9.085)` with heading `1.997`, the carrot moved to `(5.988, 8.258)`. `turtle2` closed on the carrot:
+
+```
+turtle1 (7.810, 9.085)  turtle2 (6.009, 7.888)  carrot (5.989, 8.257)  d(t2,carrot)=0.369
+turtle1 (7.810, 9.085)  turtle2 (5.991, 8.253)  carrot (5.988, 8.258)  d(t2,carrot)=0.005
+```
+
+The gap from `turtle2` to `turtle1` stayed about 2 m while `turtle2` tracked the moving carrot.
