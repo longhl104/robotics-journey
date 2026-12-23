@@ -36,6 +36,8 @@ setup(
             'turtle_tf2_time_travel_listener = learning_tf2_py.turtle_tf2_time_travel_listener:main',
             'turtle_tf2_listener_debug = learning_tf2_py.turtle_tf2_listener_debug:main',
             'quaternion_fundamentals = learning_tf2_py.quaternion_fundamentals:main',
+            'turtle_tf2_message_broadcaster = learning_tf2_py.turtle_tf2_message_broadcaster:main',
+            'turtle_tf2_point_listener = learning_tf2_py.turtle_tf2_point_listener:main',
         ],
     },
 )
